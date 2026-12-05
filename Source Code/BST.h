@@ -22,7 +22,7 @@ private: BSTNode* root;
 		   }
 		   return node;
 	   }
-	   bool searchHelper(BSTNode* node, int val) const {
+	   bool searchHelper(BSTNode* node, int val)  {
 		   if (node == NULL) return false;
 		   if (node->data == val)return true;
 		   if (val < node->data)return searchHelper(node->left, val);
@@ -58,23 +58,23 @@ private: BSTNode* root;
 		   }
 		   return node;
 	   }
-	   int countHelper(BSTNode* node)const {
+	   int countHelper(BSTNode* node) {
 		   if (node == NULL)return 0;
 		   return 1 + countHelper(node->left) + countHelper(node->right);
 	   }
-	   void inorderHelper(BSTNode* node)const {
+	   void inorderHelper(BSTNode* node) {
 		   if (node == NULL)return;
 		   inorderHelper(node->left);
 		   cout << node->data << " ";
 		   inorderHelper(node->right);
 	   }
-	   void preorderHelper(BSTNode* node)const {
+	   void preorderHelper(BSTNode* node) {
 		   if (node == NULL)return;
 		   cout << node->data << " ";
 		   preorderHelper(node->left);
 		   preorderHelper(node->right);
 	   }
-	   void postorderHelper(BSTNode* node)const {
+	   void postorderHelper(BSTNode* node) {
 		   if (node == NULL)return;
 		   postorderHelper(node->left);
 		   postorderHelper(node->right);
@@ -92,22 +92,22 @@ public:
 		clearHelper(root);
 		root = NULL;
 	}
-	bool isEmpty()const {
+	bool isEmpty() {
 		return root == NULL;
 	}
-	int count()const {
+	int count() {
 		return countHelper(root);
 	}
 	void insert(int val) {
 		root = insertHelper(root, val);
 	}
-	bool search(int val)const {
+	bool search(int val) {
 		return searchHelper(root, val);
 	}
 	void remove(int val) {
 		root = deleteHelper(root, val);
 	}
-	void inorder()const {
+	void inorder() {
 		if (root == NULL) {
 			cout << "BST is empty" << endl;
 			return;
@@ -116,7 +116,7 @@ public:
 		cout << endl;
 	}
 
-	void preorder()const {
+	void preorder() {
 		if (root == NULL) {
 			cout << "BST is empty" << endl;
 			return;
@@ -124,7 +124,7 @@ public:
 		preorderHelper(root);
 		cout << endl;
 	}
-	void postorder()const {
+	void postorder() {
 		if (root == NULL) {
 			cout << "BST is empty" << endl;
 			return;
